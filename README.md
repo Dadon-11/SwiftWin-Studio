@@ -36,6 +36,20 @@ PC, and shows the phone live on your screen, where a click is a tap. Claude Code
 powers through SwiftWin's MCP server: they edit your app, run it on the phone, look at the screen, tap
 through it and read the logs.
 
+**If SwiftWin saves you from buying a Mac, a star on GitHub helps other Windows developers find it.**
+
+## Try it in 3 steps
+
+1. [Download the installer](https://github.com/Dadon-11/SwiftWin-Studio/releases/latest) and run it
+   (no admin rights needed).
+2. Choose **Continue without an account** (an account is only for cloud features), then press
+   **Set up everything**. It installs the Swift toolchain and gets the iOS SDK from Apple with your own
+   Apple ID.
+3. Plug in your iPhone with Developer Mode on and press **Run**. No phone yet? Pick
+   **Try with a simulated iPhone**.
+
+Full details are in [Install](#install) and [docs/first-run.md](docs/first-run.md).
+
 ## Numbers
 
 <p align="center">
@@ -43,15 +57,6 @@ through it and read the logs.
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/readme/numbers-dark.png">
       <img src="docs/readme/numbers-light.png" width="960" alt="Fast enough to forget about: compile after an edit 4 s; edit to running on the iPhone 27 s; first build about 5 minutes, once.">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/sponsors/Dadon-11">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/readme/sponsor-dark.png">
-      <img src="docs/readme/sponsor-light.png" width="960" alt="Like SwiftWin? Sponsor the project">
     </picture>
   </a>
 </p>
@@ -83,6 +88,38 @@ through it and read the logs.
 | ![Inspo style guide](docs/screenshots/inspo.png) | ![Upload to GitHub](docs/screenshots/upload.png) |
 
 Screenshots use the built-in simulated iPhone (`--mock`).
+
+## How it compares
+
+| | SwiftWin | [xtool](https://github.com/xtool-org/xtool) | Renting a cloud Mac |
+|---|---|---|---|
+| Runs on | Windows 10/11, natively | Linux, macOS, Windows through WSL | Any PC, over remote desktop |
+| Interface | Desktop app with code editor, plus a CLI | CLI | Xcode on the remote Mac |
+| Live iPhone mirror you can tap | Yes, about 23 fps over USB | Not built in | Simulator only, over remote desktop |
+| AI agents (Claude Code, Codex) driving the phone | Yes, built-in MCP server | Not built in | Up to you |
+| Project format | `swiftwin.toml` (`swiftwin new` makes one) | Swift packages | Xcode projects |
+| Cost | Free, MIT | Free, MIT | Paid, by the hour or month |
+
+xtool is a great choice on Linux or for Swift packages. SwiftWin is for people on Windows who want the
+whole loop in one app: edit, build, run on the phone, see it, tap it, and let an AI agent do the same.
+
+## FAQ
+
+**Do I need a Mac at all?** No. Building, signing, installing and testing all happen on your PC. Only
+the optional TestFlight upload runs on a macOS GitHub Actions runner, because Apple requires Xcode for
+uploads.
+
+**Is Apple's SDK included?** No. Each user downloads the iOS SDK from Apple with their own Apple ID.
+SwiftWin never bundles or redistributes it.
+
+**Does it open my existing Xcode project?** Not yet. SwiftWin uses its own small project file,
+`swiftwin.toml`. `swiftwin new` makes a SwiftUI starter app you can build on.
+
+**Does a free Apple ID work?** Yes. Apps signed with a free Apple ID expire after 7 days, so run them
+again from SwiftWin after that. With a paid developer account they last a year.
+
+**Which iPhones work?** iOS 17 or newer. It has been tested end to end on one recent iPhone so far;
+reports from other models are very welcome ([docs/testing-checklist.md](docs/testing-checklist.md)).
 
 ## Requirements
 
@@ -236,6 +273,17 @@ release lists the installer's SHA-256 so you can check your download, and
 - Committer, reviewer and release approver: Yoav Dadon ([@Dadon-11](https://github.com/Dadon-11)). Changes
   written with AI assistance (Claude) are reviewed and approved by the maintainer before release.
 - Privacy: SwiftWin sends no analytics; see [PRIVACY.md](PRIVACY.md) for the optional account.
+
+## Support the project
+
+<p align="center">
+  <a href="https://github.com/sponsors/Dadon-11">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/readme/sponsor-dark.png">
+      <img src="docs/readme/sponsor-light.png" width="960" alt="Like SwiftWin? Sponsor the project">
+    </picture>
+  </a>
+</p>
 
 ## Author
 
